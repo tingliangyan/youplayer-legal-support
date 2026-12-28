@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouPlayer — 支持与隐私 · Support &amp; Privacy</title>
+<meta name="description" content="YouPlayer 官方支持与隐私政策：本地音乐播放器，一次买断、无订阅、不收集数据。">
+<style>
+  :root{
+    --bg:#f7f5f2; --surface:#ffffff; --surface-2:#fbfaf8; --ink:#1d1c1a; --muted:#6b6660;
+    --line:#e9e4dc; --accent:#4f6ef7; --accent-soft:#eef1fe; --warm:#aa8454;
+    --shadow:0 1px 2px rgba(35,30,25,.04), 0 12px 32px rgba(35,30,25,.07);
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); background:
+      radial-gradient(1100px 600px at 12% -5%, #fff8ee 0%, transparent 60%),
+      radial-gradient(900px 600px at 95% 8%, #eef0fb 0%, transparent 55%),
+      var(--bg);
+    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+    font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 24px}
+  header.site{position:sticky; top:0; z-index:10; backdrop-filter:saturate(180%) blur(18px); background:rgba(247,245,242,.82); border-bottom:1px solid rgba(233,228,220,.75)}
+  .bar{display:flex; align-items:center; gap:18px; height:68px}
+  .brand{display:flex; align-items:center; gap:10px; color:var(--ink); font-weight:650; font-size:19px; letter-spacing:-.01em; text-decoration:none!important}
+  .brand svg{width:30px; height:30px; display:block}
+  nav.tabs{display:flex; align-items:center; gap:4px; margin-left:auto}
+  nav.tabs a{padding:7px 13px; border-radius:10px; color:var(--muted); font-size:14px; font-weight:550; text-decoration:none}
+  nav.tabs a:hover{color:var(--ink); background:rgba(0,0,0,.04)}
+  nav.tabs a.active{color:var(--accent); background:var(--accent-soft)}
+  .lang{display:inline-flex; border:1px solid var(--line); background:rgba(255,255,255,.7); border-radius:10px; padding:2px; margin-left:10px}
+  .lang button{appearance:none; border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:600; padding:4px 9px; border-radius:7px; cursor:pointer}
+  .lang button.on{background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.10)}
+  main{padding:42px 0 64px; min-height:calc(100vh - 170px)}
+  .view{display:none}
+  .view.on{display:block; animation:rise .24s ease both}
+  @keyframes rise{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+  .hero{display:flex; align-items:flex-end; justify-content:space-between; gap:28px; margin:8px 0 28px}
+  .eyebrow{display:inline-flex; align-items:center; gap:7px; color:var(--warm); font-size:13px; font-weight:650; letter-spacing:.06em; text-transform:uppercase}
+  .eyebrow::before{content:""; width:22px; height:2px; border-radius:2px; background:var(--warm)}
+  h1{font-size:clamp(34px, 5vw, 48px); line-height:1.14; letter-spacing:-.025em; margin:12px 0 12px; font-weight:650}
+  .lede{color:var(--muted); font-size:17px; max-width:640px; margin:0}
+  .pill-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .pill{font-size:12.5px; color:var(--muted); background:rgba(255,255,255,.75); border:1px solid var(--line); border-radius:999px; padding:5px 12px}
+  .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin:26px 0}
+  .card{background:var(--surface); border:1px solid rgba(233,228,220,.9); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+  .step-num{display:inline-flex; width:26px; height:26px; align-items:center; justify-content:center; border-radius:8px; background:var(--accent-soft); color:var(--accent); font-size:13px; font-weight:700; margin-bottom:10px}
+  .card h3{margin:0 0 6px; font-size:16.5px; font-weight:650; letter-spacing:-.01em}
+  .card p{margin:0; color:var(--muted); font-size:14px; line-height:1.65}
+  .panel{background:var(--surface); border:1px solid rgba(233,228,220,.9); border-radius:var(--radius); padding:26px 28px; box-shadow:var(--shadow); margin:18px 0}
+  .panel h2{font-size:19px; margin:0 0 14px; font-weight:650; letter-spacing:-.01em}
+  details{background:var(--surface); border:1px solid rgba(233,228,220,.9); border-radius:14px; padding:0 18px; margin:10px 0; box-shadow:0 1px 2px rgba(35,30,25,.03)}
+  details summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:12px; padding:15px 0; font-weight:600; font-size:15px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+"; margin-left:auto; color:var(--muted); font-size:20px; line-height:1; font-weight:400; transition:transform .18s ease}
+  details[open] summary::after{transform:rotate(45deg)}
+  details .answer{padding:0 0 16px; color:var(--muted); font-size:14.5px}
+  details .answer p{margin:0 0 8px}
+  details .answer p:last-child{margin-bottom:0}
+  .contact{display:flex; align-items:center; gap:18px; flex-wrap:wrap; justify-content:space-between; background:linear-gradient(120deg, #f5f7ff 0%, #fbf7f1 100%); border:1px solid #e7e6f4}
+  .contact h2{margin:0 0 4px}
+  .contact p{margin:0; color:var(--muted); font-size:14px}
+  .btn{display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#fff!important; padding:10px 16px; border-radius:11px; font-size:14px; font-weight:600; text-decoration:none!important; box-shadow:0 4px 12px rgba(79,110,247,.24)}
+  .btn:hover{background:#4160ea}
+  .legal h2{font-size:18px; margin:26px 0 8px; letter-spacing:-.01em}
+  .legal h2:first-child{margin-top:0}
+  .legal p, .legal li{color:#4d4944; font-size:14.5px; line-height:1.75}
+  .legal ul{margin:6px 0 0; padding-left:20px}
+  .legal li{margin:7px 0}
+  .legal strong{color:var(--ink); font-weight:650}
+  .effective{display:inline-flex; align-items:center; gap:8px; color:var(--muted); font-size:13px; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:6px 11px; margin-bottom:18px}
+  .lang-zh[data-lang="en"], .lang-en[data-lang="zh"]{display:none!important}
+  footer.site{border-top:1px solid var(--line); color:var(--muted); font-size:12.5px; padding:22px 0 30px}
+  .foot{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  .dot{opacity:.5; margin:0 6px}
+  @media (max-width:760px){
+    .bar{height:auto; min-height:64px; flex-wrap:wrap; padding:10px 0; gap:8px}
+    nav.tabs{margin-left:0; order:3; width:100%}
+    .lang{margin-left:auto}
+    .grid{grid-template-columns:1fr}
+    h1{font-size:34px}
+    .hero{align-items:flex-start; flex-direction:column}
+    .panel{padding:20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#support" aria-label="YouPlayer">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="15" fill="#171716"/>
+        <path d="M18 37V30a14 14 0 0 1 28 0v7" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+        <rect x="12" y="32" width="12" height="20" rx="6" fill="#fff"/>
+        <rect x="40" y="32" width="12" height="20" rx="6" fill="#fff"/>
+      </svg>
+      <span>YouPlayer</span>
+    </a>
+    <nav class="tabs" aria-label="页面导航">
+      <a href="#support" id="nav-support" class="active" data-zh="支持" data-en="Support">支持</a>
+      <a href="#privacy" id="nav-privacy" data-zh="隐私政策" data-en="Privacy">隐私政策</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="btn-zh" class="on" onclick="setLang('zh')">中文</button>
+      <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== 视图：支持 / Support ===== -->
+  <section id="view-support" class="view on" aria-labelledby="support-title">
+    <div class="hero">
+      <div>
+        <span class="eyebrow" data-zh="支持" data-en="Support">支持</span>
+        <h1 id="support-title" data-zh="需要帮助？" data-en="How can we help?">需要帮助？</h1>
+        <p class="lede" data-zh="用 YouPlayer 播放本地音频，跟着已有歌词逐句练习。这些功能免费，无需登录。" data-en="Play local audio and practice one line at a time with existing lyrics. No sign-in or purchase is required.">用 YouPlayer 播放本地音频，跟着已有歌词逐句练习。这些功能免费，无需登录。</p>
+        <div class="pill-row">
+          <span class="pill" data-zh="macOS 26 或更高版本" data-en="macOS 26 or later">macOS 26 或更高版本</span>
+          <span class="pill" data-zh="一次买断 · 无订阅" data-en="One-time purchase · No subscription">一次买断 · 无订阅</span>
+          <span class="pill" data-zh="数据只留在你的 Mac 上" data-en="Your data stays on your Mac">数据只留在你的 Mac 上</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <span class="step-num">1</span>
+        <h3 data-zh="添加音乐" data-en="Add your music">添加音乐</h3>
+        <p data-zh="通过“+”添加文件或文件夹，也可从 M3U 或 M3U8 添加曲目至曲库。没有音频时，先在空白播放器中试试英语听力示例。" data-en="Use + to add files or folders. Import tracks from M3U or M3U8 into the library. If you have no audio yet, try the English listening sample in the empty player.">通过“+”添加文件或文件夹，也可从 M3U 或 M3U8 添加曲目至曲库。没有音频时，先在空白播放器中试试英语听力示例。</p>
+      </div>
+      <div class="card">
+        <span class="step-num">2</span>
+        <h3 data-zh="开始试用" data-en="Start your trial">开始试用</h3>
+        <p data-zh="在设置中查看购买选项，或在自己的曲目中点词查询。确认免费试用后可体验高级功能 24 小时。不会自动续费或扣款。" data-en="Open purchase options in Settings or click an English word in your own track. Confirm the free trial for 24 hours of access. It never renews or charges automatically.">在设置中查看购买选项，或在自己的曲目中点词查询。确认免费试用后可体验高级功能 24 小时。不会自动续费或扣款。</p>
+      </div>
+      <div class="card">
+        <span class="step-num">3</span>
+        <h3 data-zh="一次买断" data-en="Unlock once">一次买断</h3>
+        <p data-zh="新转写和个人曲目的英文查词需要试用或一次买断。价格以 App Store 显示为准。可从设置中购买或恢复。" data-en="Start a trial or buy once for new transcripts and English word lookup on your tracks. Check the App Store price and purchase or restore in Settings.">新转写和个人曲目的英文查词需要试用或一次买断。价格以 App Store 显示为准。可从设置中购买或恢复。</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 data-zh="常见问题" data-en="Frequently asked questions">常见问题</h2>
+
+      <details>
+        <summary data-zh="试用结束后哪些功能还能用？" data-en="What keeps working after the trial ends?">试用结束后哪些功能还能用？</summary>
+        <div class="answer">
+          <p data-zh="播放、曲库导入与管理、播放队列、下一首播放、倍速、随机与循环、断点续播、菜单栏迷你控制等全部继续可用。" data-en="Playback, importing and managing your library, the play queue, Play Next, speed control, shuffle and repeat, resume playback, and the menu bar mini player all remain available.">播放、曲库导入与管理、播放队列、下一首播放、倍速、随机与循环、断点续播、菜单栏迷你控制等全部继续可用。</p>
+          <p data-zh="仍可导入字幕、查看已有歌词与缓存、逐句循环，也可免费体验示例中的查词和朗读。" data-en="Import subtitles, read existing lyrics and cached transcripts, repeat lines and use the sample’s free word lookup and pronunciation.">仍可导入字幕、查看已有歌词与缓存、逐句循环，也可免费体验示例中的查词和朗读。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary data-zh="为什么新设备上找不到购买记录？" data-en="Why is my purchase missing on a new Mac?">为什么新设备上找不到购买记录？</summary>
+        <div class="answer">
+          <p data-zh="请在购买窗口点击“恢复购买”，并确认已登录购买时使用的同一个 Apple 账户。一次买断绑定你的 Apple 账户，可在这台 Mac 上永久恢复。" data-en="Click “Restore Purchases” in the purchase window and make sure you are signed in with the same Apple Account you used to buy. A one-time purchase is tied to your Apple Account and can be restored on your Mac.">请在购买窗口点击“恢复购买”，并确认已登录购买时使用的同一个 Apple 账户。一次买断绑定你的 Apple 账户，可在这台 Mac 上永久恢复。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary data-zh="歌词是怎么生成的？会上传我的歌曲吗？" data-en="How are lyrics generated? Are my songs uploaded?">歌词是怎么生成的？会上传我的歌曲吗？</summary>
+        <div class="answer">
+          <p data-zh="歌词使用 Apple 的设备端语音识别在本机生成，音频不会上传到 YouPlayer 的服务器。首次使用某种语言时，macOS 可能会下载对应的系统语音模型。" data-en="Lyrics are generated on this Mac using Apple's on-device speech recognition. Your audio is never uploaded to a YouPlayer server. macOS may download the matching system speech model the first time you use a language.">歌词使用 Apple 的设备端语音识别在本机生成，音频不会上传到 YouPlayer 的服务器。首次使用某种语言时，macOS 可能会下载对应的系统语音模型。</p>
+          <p data-zh="转写需要受支持的 Mac、语言和系统模型，演唱内容可能识别不准。默认只缓存转写。可导出 LRC，或在设置中开启保存到音频目录。" data-en="Transcription requires a supported Mac, language and system model. Accuracy varies for singing. Transcripts are cached by default. Export LRC manually or opt in to saving files next to the audio in Settings.">转写需要受支持的 Mac、语言和系统模型，演唱内容可能识别不准。默认只缓存转写。可导出 LRC，或在设置中开启保存到音频目录。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary data-zh="支持哪些音频格式和系统？" data-en="Which audio formats and macOS versions are supported?">支持哪些音频格式和系统？</summary>
+        <div class="answer">
+          <p data-zh="系统要求 macOS 26 或更高版本。可打开系统支持的 MP3、M4A、FLAC、WAV 等音频。转写功能以设备上的 Apple Speech 可用性为准。" data-en="Requires macOS 26 or later. Play system-supported audio including MP3, M4A, FLAC and WAV. Transcription depends on Apple Speech availability on your Mac.">系统要求 macOS 26 或更高版本。可打开系统支持的 MP3、M4A、FLAC、WAV 等音频。转写功能以设备上的 Apple Speech 可用性为准。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary data-zh="如何申请退款？" data-en="How do I request a refund?">如何申请退款？</summary>
+        <div class="answer">
+          <p data-zh="所有购买与退款都由 Apple 处理。请访问 &lt;a href=&quot;https://reportaproblem.apple.com&quot; rel=&quot;noopener&quot;&gt;reportaproblem.apple.com&lt;/a&gt; 登录购买时使用的 Apple 账户，选择 YouPlayer 提交退款申请。" data-en="All purchases and refunds are handled by Apple. Visit &lt;a href=&quot;https://reportaproblem.apple.com&quot; rel=&quot;noopener&quot;&gt;reportaproblem.apple.com&lt;/a&gt;, sign in with the Apple Account you used to buy, choose YouPlayer and request a refund.">所有购买与退款都由 Apple 处理。请访问 <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a> 登录购买时使用的 Apple 账户，选择 YouPlayer 提交退款申请。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary data-zh="找不到某个文件或歌词没有显示？" data-en="A file is missing or lyrics don't appear?">找不到某个文件或歌词没有显示？</summary>
+        <div class="answer">
+          <p data-zh="请重新连接外置硬盘，必要时重新选择曲库位置。建议添加包含同名音频和 LRC 的整个文件夹，也可在歌词菜单手动选择字幕。" data-en="Reconnect external storage and reselect the library location if needed. Add the folder containing the audio and matching LRC, or choose the subtitle file in the Lyrics menu.">请重新连接外置硬盘，必要时重新选择曲库位置。建议添加包含同名音频和 LRC 的整个文件夹，也可在歌词菜单手动选择字幕。</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="panel contact">
+      <div>
+        <h2 data-zh="还没解决？" data-en="Still need help?">还没解决？</h2>
+        <p data-zh="请把你的 macOS 版本、YouPlayer 版本和问题描述发邮件给我们，我们会尽快回复。" data-en="Email us your macOS version, YouPlayer version and a description of the issue, and we'll get back to you as soon as we can.">请把你的 macOS 版本、YouPlayer 版本和问题描述发邮件给我们，我们会尽快回复。</p>
+      </div>
+      <a class="btn" href="mailto:next_iosapp_feedback@hotmail.com?subject=YouPlayer%20Support" data-zh="邮件联系支持" data-en="Email support">邮件联系支持</a>
+    </div>
+  </section>
+
+  <!-- ===== 视图：隐私政策 / Privacy Policy ===== -->
+  <section id="view-privacy" class="view" aria-labelledby="privacy-title">
+    <div class="hero">
+      <div>
+        <span class="eyebrow" data-zh="隐私政策" data-en="Privacy Policy">隐私政策</span>
+        <h1 id="privacy-title" data-zh="你的音乐，只留在你的 Mac 上。" data-en="Your music stays on your Mac.">你的音乐，只留在你的 Mac 上。</h1>
+        <p class="lede" data-zh="YouPlayer 是一款本地音乐播放器，没有账号系统，不收集、不上传、不出售，也不与第三方共享你的个人数据。" data-en="YouPlayer is a local music player with no account system. We do not collect, upload, sell, or share your personal data.">YouPlayer 是一款本地音乐播放器，没有账号系统，不收集、不上传、不出售，也不与第三方共享你的个人数据。</p>
+      </div>
+    </div>
+
+    <div class="panel legal">
+      <div class="effective"><span data-zh="生效日期：2026 年 12 月 28 日" data-en="Effective date: December 28, 2026">生效日期：2026 年 12 月 28 日</span></div>
+
+      <div class="lang-zh" data-lang="zh">
+        <h2>不收集数据</h2>
+        <p>YouPlayer 没有账号系统，不收集、不上传、不出售也不与第三方共享任何个人数据。应用没有分析、广告或第三方 SDK。</p>
+
+        <h2>App Store 购买与试用</h2>
+        <p>试用和买断由 Apple 通过 App Store 处理。YouPlayer 在本机读取 StoreKit 已验证的交易状态和时间，以确定是否可新建转写或在自己的曲目中点词查询。试用结束后仍可播放、读取已有歌词和缓存、单句循环。YouPlayer 不接收银行卡或完整 Apple 账户信息。购买记录、账单与退款由 Apple 管理。</p>
+
+        <h2>网络访问</h2>
+        <p>应用申请网络访问权限仅用于与 App Store / StoreKit 通信，以加载商品信息、验证购买、恢复购买和检查试用 / 购买状态。YouPlayer 不通过自己的网络请求上传你的音频、歌词、查词内容或使用记录。</p>
+
+        <h2>本地文件访问</h2>
+        <p>只有在你通过文件选择器或拖放主动选择音频文件、文件夹或歌词文件后，应用才读取这些文件。应用使用 macOS 沙盒和用户选择的安全作用域书签保存访问权限，以便下次启动时继续读取你选择的曲库位置。</p>
+
+        <h2>歌词生成</h2>
+        <p>仅当你请求转写或开启自动转写时，应用才使用 Apple 设备端语音识别处理音频。macOS 可能下载语音模型。YouPlayer 不上传音频。转写结果默认只存入本地缓存，可在设置中清除。你可手动导出 LRC，或另行开启在音频目录保存新文件。清除缓存不会删除已导出的文件。</p>
+
+        <h2>单词查询与朗读</h2>
+        <p>歌词中的单词释义来自 macOS 本地系统词典，朗读使用系统语音合成，均不经过 YouPlayer 的网络请求。</p>
+
+        <h2>诊断信息</h2>
+        <p>应用使用 Apple MetricKit 收集系统投递的崩溃、卡顿和异常诊断，仅保存在本机应用沙盒容器中，供你在需要时提供给支持人员；应用不会自动上传这些信息。你可以在 macOS“控制台”中查看应用日志。</p>
+
+        <h2>偏好设置</h2>
+        <p>主题、音量、播放速度、授权相关时间戳等设置保存在本机 <strong>UserDefaults</strong> 中，不会离开你的 Mac。</p>
+
+        <h2>你的权利</h2>
+        <ul>
+          <li>你可以随时在应用内移除曲库位置、删除应用本地缓存，或直接删除应用及其容器数据。</li>
+          <li>由于应用不收集数据，不存在需要向我们的服务器申请删除的个人数据。</li>
+          <li>App Store 购买记录由 Apple 保存，相关权利请求可通过 Apple 的隐私渠道处理。</li>
+        </ul>
+
+        <h2>联系我们</h2>
+        <p>如果你对本政策有疑问，请发送邮件至 <a href="mailto:next_iosapp_feedback@hotmail.com?subject=YouPlayer%20Privacy">next_iosapp_feedback@hotmail.com</a>，或通过 App Store 产品页上的“App 支持”链接联系我们。</p>
+      </div>
+
+      <div class="lang-en" data-lang="en">
+        <h2>No data collection</h2>
+        <p>YouPlayer has no account system and does not collect, upload, sell, or share personal data. The app contains no analytics, advertising, or third-party SDKs.</p>
+
+        <h2>App Store purchases and trial</h2>
+        <p>Apple processes the trial and lifetime purchase through the App Store. YouPlayer checks verified StoreKit transactions and dates locally to enable new transcriptions and word lookup for your tracks. Playback, existing lyrics, cached transcripts and line repeat remain available after the trial. YouPlayer does not receive payment card details or full Apple Account information. Apple manages purchase records, billing and refunds.</p>
+
+        <h2>Network access</h2>
+        <p>The app requests network access only to communicate with the App Store and StoreKit to load product information, verify purchases, restore purchases, and check trial or purchase status. YouPlayer does not use its own network requests to upload your audio, lyrics, word lookups, or usage history.</p>
+
+        <h2>Local file access</h2>
+        <p>The app reads audio files, folders, or lyrics only after you explicitly select them with the file picker or drag and drop. It uses the macOS App Sandbox and user-selected security-scoped bookmarks to retain access to the library locations you choose.</p>
+
+        <h2>Lyrics generation</h2>
+        <p>YouPlayer uses Apple’s on-device speech recognition when you request a transcript or enable automatic transcription. macOS may download language models. YouPlayer does not upload audio. Transcripts are cached locally by default. Clear the cache in Settings, export an LRC file manually or opt in to saving new files next to the audio. Clearing the cache does not delete exported files.</p>
+
+        <h2>Word lookup and pronunciation</h2>
+        <p>Definitions come from the local macOS Dictionary, and pronunciation uses the system speech synthesizer. YouPlayer makes no network request for either feature.</p>
+
+        <h2>Diagnostics</h2>
+        <p>YouPlayer uses Apple MetricKit to receive system-delivered crash, hang, and exception diagnostics. These are stored only in the app's local sandbox container so you can share them with support if you choose; the app does not upload them automatically. You can inspect app logs in macOS Console.</p>
+
+        <h2>Preferences</h2>
+        <p>Theme, volume, playback speed, trial-related timestamps, and similar settings are stored locally in <strong>UserDefaults</strong> and never leave your Mac.</p>
+
+        <h2>Your choices</h2>
+        <ul>
+          <li>You can remove library locations, clear the app's local cache, or delete the app and its container at any time.</li>
+          <li>Because the app collects no data, there is no server-side personal data to request deletion of.</li>
+          <li>App Store purchase records are held by Apple, and related privacy requests can be handled through Apple's privacy channels.</li>
+        </ul>
+
+        <h2>Contact</h2>
+        <p>Questions about this policy? Email <a href="mailto:next_iosapp_feedback@hotmail.com?subject=YouPlayer%20Privacy">next_iosapp_feedback@hotmail.com</a> or use the App Support link on the YouPlayer App Store page.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span>© 2026 YouPlayer<span class="dot">·</span><span data-zh="一次买断，无订阅" data-en="One-time purchase. No subscription.">一次买断，无订阅</span></span>
+    <span><a href="#support" data-zh="支持" data-en="Support">支持</a><span class="dot">·</span><a href="#privacy" data-zh="隐私政策" data-en="Privacy Policy">隐私政策</a></span>
+  </div>
+</footer>
+
+<script>
+  const state = { lang: 'zh' };
+  function applyLang(){
+    document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-zh][data-en]').forEach(el => {
+      el.innerHTML = el.dataset[state.lang];
+    });
+    document.getElementById('btn-zh').classList.toggle('on', state.lang === 'zh');
+    document.getElementById('btn-en').classList.toggle('on', state.lang === 'en');
+    document.querySelectorAll('.lang-zh').forEach(el => el.dataset.lang = state.lang);
+    document.querySelectorAll('.lang-en').forEach(el => el.dataset.lang = state.lang);
+    document.title = state.lang === 'zh' ? 'YouPlayer — 支持与隐私' : 'YouPlayer — Support & Privacy';
+  }
+  function setLang(lang){
+    state.lang = lang;
+    applyLang();
+  }
+  function route(){
+    const hash = (location.hash || '#privacy').replace('#','');
+    const view = hash === 'privacy' ? 'privacy' : 'support';
+    document.getElementById('view-support').classList.toggle('on', view === 'support');
+    document.getElementById('view-privacy').classList.toggle('on', view === 'privacy');
+    document.getElementById('nav-support').classList.toggle('active', view === 'support');
+    document.getElementById('nav-privacy').classList.toggle('active', view === 'privacy');
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+  const saved = new URLSearchParams(location.search).get('lang');
+  const nav = (saved || navigator.language || 'zh').toLowerCase();
+  state.lang = nav.startsWith('zh') ? 'zh' : 'en';
+  window.addEventListener('hashchange', route);
+  applyLang();
+  route();
+</script>
+</body>
+</html>
